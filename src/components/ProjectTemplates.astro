@@ -1,0 +1,11 @@
+---
+import projects from '../data/projects.json';
+---
+{projects.map(project => (
+  <template id={project.slug} data-title={project.title}>
+    <small>{project.year} · {project.role}</small><p>{project.description}</p>
+    {(project.cases || [{title:'', sections:project.sections}]).map(item => (
+      <section>{item.title && <h3>{item.title}</h3>}{item.sections.map(([heading, text]) => <section><h3>{heading}</h3><p>{text}</p></section>)}</section>
+    ))}
+  </template>
+))}

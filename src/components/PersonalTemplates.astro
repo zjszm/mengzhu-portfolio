@@ -1,0 +1,21 @@
+---
+import profile from '../data/profile.json';
+import objects from '../data/objects.json';
+import dialogues from '../data/dialogues.json';
+import navigation from '../data/navigation.json';
+---
+<template id="column" data-title={profile.column.title}>
+  <figure class="column-cover"><img src={profile.column.cover} alt={profile.column.coverAlt} loading="lazy" /></figure>
+  <p>{profile.column.text}</p><a href={profile.column.link} target="_blank" rel="noopener">{profile.column.linkText}</a>
+</template>
+<template id="contact" data-title={profile.contact.title}>
+  <p>{profile.contact.text}</p><a href={'mailto:'+profile.contact.email}>{profile.contact.email}</a>
+</template>
+{objects.map(object => <template id={object.id} data-title={object.title} data-kind={object.kind}>{object.meta && <small>{object.meta}</small>}<p>{object.text}</p></template>)}
+<template id="girl" data-title={profile.name}>
+  <div class="portrait"></div><p class="speech"></p><button class="next" aria-label={navigation.labels.next}>▼</button>
+</template>
+<template id="map" data-title={profile.map.title}>
+  <img class="atlas" src={profile.map.image} alt={profile.map.alt} /><p>{profile.map.text}</p>
+</template>
+{dialogues.map(dialogue => <template id={dialogue.id} data-title={dialogue.title} data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">{dialogue.text}</p></template>)}

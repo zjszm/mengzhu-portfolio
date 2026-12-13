@@ -1,0 +1,7 @@
+---
+import room from '../data/room.json';
+---
+<main class="room" aria-label={room.title}><img class="scene" src="/pixel-study/room.png" alt={room.description}/>
+<svg class="entry" aria-hidden="true" viewBox="0 0 2400 1792"><defs><pattern id="floor" width="94" height="270" patternUnits="userSpaceOnUse"><svg width="94" height="270" viewBox="1650 1250 94 270"><image href="/pixel-study/room.png" width="2400" height="1792"/></svg></pattern></defs>
+<rect x="1450" y="803" width="194" height="455" fill="url(#floor)"/><g class="walk"><g class="step"><svg x="1453" y="804" width="188" height="448" viewBox="315 300 390 930" overflow="hidden"><image href="/pixel-study/entrance-back.png" width="1021" height="1541" style="image-rendering:pixelated"/></svg></g></g></svg>
+<div class="nightshade"></div>{room.hotspots.map(({id,label,x,y,width:w,height:h})=><button class="hit" data-id={id} aria-label={label} style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}></button>)}<h1>{room.title}</h1></main>

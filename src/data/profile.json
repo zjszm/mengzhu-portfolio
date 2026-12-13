@@ -1,0 +1,26 @@
+{
+  "name": "朱萌",
+  "introduction": [
+    "嗨！我是朱萌，你也可以叫我 Judy，很高兴认识你！",
+    "房间里有不少关于我的内容，想了解我的话，就四处看看吧！"
+  ],
+  "contact": {
+    "title": "怎么联系我",
+    "text": "思考因交流而生长。如果你有想法、问题或新的发现，欢迎与我建立联系，也期待遇见志同道合的伙伴。",
+    "email": "zm_judy86@163.com"
+  },
+  "column": {
+    "title": "个人公众号",
+    "text": "「稍微一等」是我的个人公众号，记录观察、思考与生活中的片刻。",
+    "cover": "/column.png",
+    "coverAlt": "稍微一等公众号封面",
+    "link": "https://mp.weixin.qq.com/s/1Wkrc7dCkFAhcGhVG88U9w",
+    "linkText": "读「稍微一等」↗"
+  },
+  "map": {
+    "title": "我的足迹",
+    "image": "/pixel-study/world-map.svg",
+    "alt": "像素世界地图：加拿大、美国、澳大利亚、新西兰、韩国标红点，中国标五角星",
+    "text": "更多途中的记录还在搭建中"
+  }
+}

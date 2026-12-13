@@ -1,0 +1,151 @@
+[
+  {
+    "slug": "objects",
+    "title": "《造物》",
+    "description": "无言是器物原本的模样，在不断使用中承载故事、被赋予价值与意义，便自此拥有了生命。",
+    "layout": "art-images",
+    "captions": false,
+    "images": [
+      {
+        "src": "/art/human-and-object-01.jpg",
+        "alt": "《造物》系列：镜面、手臂与枯花"
+      },
+      {
+        "src": "/art/human-and-object-02.jpg",
+        "alt": "《造物》系列：手臂、镜面与台灯"
+      }
+    ]
+  },
+  {
+    "slug": "moments",
+    "title": "《瞬间》",
+    "description": "停留、起飞、掠过，时间被羽翼轻轻切开。镜头所能留下的，只是自由经过时的一点余温。",
+    "layout": "art-grid",
+    "captions": false,
+    "images": [
+      {
+        "src": "/art/moments-6476.jpg",
+        "alt": "《瞬间》系列：停留在栏杆上的鸟"
+      },
+      {
+        "src": "/art/moments-6477.jpg",
+        "alt": "《瞬间》系列：掠过枝条的鸟"
+      }
+    ]
+  },
+  {
+    "slug": "interweave",
+    "title": "《交织》",
+    "description": "充满偶然的遇见，就像随性勾勒的线条，我们无法预判何时何地何人，但无形中命运早已写好了彼此的牵绊。",
+    "layout": "art-grid",
+    "captions": false,
+    "images": [
+      {
+        "src": "/art/line-study-side.jpg",
+        "alt": "《交织》系列线条作品"
+      },
+      {
+        "src": "/art/line-study-woman.jpg",
+        "alt": "《交织》系列线条作品"
+      },
+      {
+        "src": "/art/line-study-elephant.jpg",
+        "alt": "《交织》系列线条作品"
+      },
+      {
+        "src": "/art/line-study-bird.jpg",
+        "alt": "《交织》系列线条作品"
+      }
+    ]
+  },
+  {
+    "slug": "motion",
+    "title": "动态影像",
+    "description": "让静止的画面开始呼吸。",
+    "layout": "art-images",
+    "captions": true,
+    "images": [
+      {
+        "src": "/art/digital-story.gif",
+        "alt": "《吞噬》动态影像",
+        "title": "《吞噬》",
+        "description": "手机带来便利，也悄然吞噬面对面的交流。人们沉入屏幕，得到短暂的愉悦，也渐渐松开与家人、朋友和自身的连接。屏幕之外，仍有值得抬头看见的生活。"
+      },
+      {
+        "src": "/art/heart-petals.gif",
+        "alt": "《流动中的故事》动态影像",
+        "title": "《流动中的故事》",
+        "description": "花的生长隐喻人的生命历程，盛放与凋零都指向时间的流动。心脏与血液在画面中持续跳动，成为生命向前的微小证词。"
+      }
+    ]
+  },
+  {
+    "slug": "society",
+    "title": "社团与内容创作",
+    "description": "参与表演社与合作社团的栏目、活动和视觉物料。",
+    "layout": "art-images",
+    "captions": true,
+    "images": [
+      {
+        "src": "/art/ax-studio.jpg",
+        "alt": "AX Studio 视觉标识"
+      },
+      {
+        "src": "/art/recruit-poster.jpg",
+        "alt": "表演社招新海报"
+      },
+      {
+        "src": "/art/performance-recruit-poster.jpg",
+        "alt": "UVIC 表演社招新海报"
+      },
+      {
+        "src": "/art/hiphop-night-poster.jpg",
+        "alt": "嘻哈狂欢夜活动海报"
+      }
+    ],
+    "groups": [
+      {
+        "title": "美食特急",
+        "description": "围绕维多利亚本地餐厅做探店内容，为新生提供附近美食信息，也帮助餐厅获得校园社群里的曝光。",
+        "links": [
+          {
+            "label": "看韩剧当然要配韩料啊",
+            "url": "http://mp.weixin.qq.com/s?__biz=MzUzMzMxMDQ5MA==&mid=2247485097&idx=1&sn=e5f362995e50b7ac79a2991064c111ce&chksm=faa4bbdccdd332ca82b7cab0965d497334b1a1bc94a466a24ab87dd47911808939f38801c953&scene=126&sessionid=0#rd"
+          },
+          {
+            "label": "新学期美食指南",
+            "url": "https://mp.weixin.qq.com/s/LAgEMOj4Kgg-h3O-AR6XTw"
+          },
+          {
+            "label": "创新 · 融合 · 美味",
+            "url": "https://mp.weixin.qq.com/s/o2V-johTT6-ber622c9-5w"
+          }
+        ]
+      },
+      {
+        "title": "大型活动联办",
+        "description": "参与跨社团活动。",
+        "links": [
+          {
+            "label": "沉浸式剧场「最后一堂课」",
+            "url": "http://mp.weixin.qq.com/s?__biz=MzUzMzMxMDQ5MA==&mid=2247485050&idx=1&sn=250ff6c9917f0d33ee169c540e55c1dd&chksm=faa4bb0fcdd33390c488e38508f5ce12c1a6&scene=126&sessionid=0#rd"
+          },
+          {
+            "label": "分享你在维多利亚的春节",
+            "url": "http://mp.weixin.qq.com/s?__biz=MzUzMzMxMDQ5MA==&mid=2247485344&idx=1&sn=ce55ef6b913d2c4b063434f53dd37597&chksm=faa4bad5cdd332198ffe3845c18ac8cd0e8114d55a3397586f775684a304d7865b32c6824a6ce0&scene=126&sessionid=0#rd"
+          }
+        ]
+      },
+      {
+        "title": "AX Studio",
+        "description": "参与说唱工作室的创立与活动组织，连接原创音乐、表演和校园社群。",
+        "links": [
+          {
+            "label": "嘻哈俱乐部狂欢夜",
+            "url": "https://mp.weixin.qq.com/s/3XqDNxTOPtgWqzZnbaxCsw"
+          }
+        ]
+      }
+    ]
+  }
+]

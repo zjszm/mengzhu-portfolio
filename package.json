@@ -6,10 +6,19 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "clean": "node scripts/clean.mjs",
+    "test": "node tests/regression.mjs",
+    "verify": "npm run clean && npm run build && npm test"
   },
   "dependencies": {
-    "astro": "latest",
-    "gsap": "latest"
+    "astro": "7.5.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "prettier": "^3.10.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "book",
+    "title": "《也许终须别》",
+    "kind": "item",
+    "meta": "原创小说 · 连载中",
+    "text": "一部关于爱与错过的小说。从校园到都市，两个相爱的人在各自的成长与选择中，逐渐走向不同的人生。"
+  },
+  {
+    "id": "city",
+    "title": "城市生存指南",
+    "kind": "item",
+    "meta": "小程序 · 个人 AI 探索产品",
+    "text": "一个关于如何在陌生城市开始新生活的小项目。"
+  },
+  {
+    "id": "coffee",
+    "title": "茶",
+    "kind": "item",
+    "meta": null,
+    "text": "喜欢喝茶。"
+  },
+  {
+    "id": "reading",
+    "title": "最近在读",
+    "kind": "letter",
+    "meta": null,
+    "text": "看的书很杂，最近在读加缪的书。"
+  },
+  {
+    "id": "listening",
+    "title": "最近在听",
+    "kind": "letter",
+    "meta": null,
+    "text": "喜欢一些老歌，最近的单曲循环：《迷途羔羊》by张震岳"
+  },
+  {
+    "id": "playing",
+    "title": "最近在玩",
+    "kind": "letter",
+    "meta": null,
+    "text": "最近沉迷燕云十六声，剧情设计太棒了！强推！"
+  }
+]

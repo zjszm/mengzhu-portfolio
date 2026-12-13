@@ -1,0 +1,94 @@
+{
+  "title": "嗨，欢迎来到我的小空间",
+  "description": "木质书房，左侧书桌、墙上画作与地图，朱萌站在沙发旁。",
+  "hotspots": [
+    {
+      "id": "pc",
+      "label": "电脑",
+      "x": 23,
+      "y": 33,
+      "width": 14,
+      "height": 18
+    },
+    {
+      "id": "book",
+      "label": "小说",
+      "x": 10.5,
+      "y": 37,
+      "width": 8,
+      "height": 13
+    },
+    {
+      "id": "note",
+      "label": "学习笔记",
+      "x": 38,
+      "y": 50.5,
+      "width": 8.5,
+      "height": 9
+    },
+    {
+      "id": "city",
+      "label": "城市摆件",
+      "x": 42.5,
+      "y": 36.5,
+      "width": 10,
+      "height": 13
+    },
+    {
+      "id": "lamp",
+      "label": "台灯",
+      "x": 53,
+      "y": 32,
+      "width": 6.8,
+      "height": 21
+    },
+    {
+      "id": "map",
+      "label": "世界地图",
+      "x": 10,
+      "y": 15,
+      "width": 20,
+      "height": 15.5
+    },
+    {
+      "id": "art",
+      "label": "艺术创作",
+      "x": 33,
+      "y": 15,
+      "width": 12,
+      "height": 13.5
+    },
+    {
+      "id": "coffee",
+      "label": "茶",
+      "x": 80,
+      "y": 56.8,
+      "width": 6,
+      "height": 6
+    },
+    {
+      "id": "girl",
+      "label": "朱萌",
+      "x": 60.5,
+      "y": 45,
+      "width": 8,
+      "height": 25
+    },
+    {
+      "id": "shelf",
+      "label": "墙上摆件",
+      "x": 62,
+      "y": 13.5,
+      "width": 11,
+      "height": 16
+    },
+    {
+      "id": "sofa",
+      "label": "沙发",
+      "x": 76,
+      "y": 40,
+      "width": 20,
+      "height": 16
+    }
+  ]
+}

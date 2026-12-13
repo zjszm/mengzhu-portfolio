@@ -1,0 +1,11 @@
+---
+import artworks from '../data/artworks.json';
+---
+{artworks.map(art => (
+  <template id={art.slug} data-title={art.title}>
+    <p>{art.description}</p><div class={art.layout}>
+      {art.groups?.map(group => <section><h3>{group.title}</h3><p>{group.description}</p>{group.links.map(link => <p><a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a></p>)}</section>)}
+      {art.images.map(image => <figure><a href={image.src} target="_blank" rel="noopener"><img src={image.src} alt={image.alt} loading="lazy" /></a>{art.captions && <figcaption>{image.title || image.alt}</figcaption>}{image.description && <p>{image.description}</p>}</figure>)}
+    </div>
+  </template>
+))}

@@ -1,0 +1,146 @@
+{
+  "menus": [
+    {
+      "id": "pc",
+      "title": "要看看什么？",
+      "options": [
+        {
+          "target": "work"
+        },
+        {
+          "target": "contact"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "title": "一本旧笔记",
+      "options": [
+        {
+          "target": "education"
+        },
+        {
+          "target": "research"
+        },
+        {
+          "target": "skills"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "我的工作经历",
+      "options": [
+        {
+          "target": "intern"
+        },
+        {
+          "target": "samples"
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "title": "项目案例",
+      "options": [
+        {
+          "target": "affiliate-operations"
+        },
+        {
+          "target": "dairy-supply-chain"
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "研究手记",
+      "options": [
+        {
+          "target": "environmental-regulation"
+        },
+        {
+          "target": "alphabet-valuation"
+        },
+        {
+          "target": "green-nudge"
+        },
+        {
+          "target": "algorithmic-pricing"
+        },
+        {
+          "target": "crypto-behavior"
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "title": "一些创作",
+      "options": [
+        {
+          "target": "objects"
+        },
+        {
+          "target": "moments"
+        },
+        {
+          "target": "interweave"
+        },
+        {
+          "target": "motion"
+        },
+        {
+          "target": "society"
+        },
+        {
+          "target": "column"
+        }
+      ]
+    },
+    {
+      "id": "shelf",
+      "title": "一些生活碎片",
+      "options": [
+        {
+          "target": "reading"
+        },
+        {
+          "target": "listening"
+        },
+        {
+          "target": "playing"
+        }
+      ]
+    },
+    {
+      "id": "sofa",
+      "title": "坐会儿吧，聊点什么？",
+      "options": [
+        {
+          "target": "chat-busy"
+        },
+        {
+          "target": "chat-hobbies"
+        },
+        {
+          "target": "chat-thoughts"
+        },
+        {
+          "target": "chat-future"
+        },
+        {
+          "target": "chat-room"
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "education": "学习经历",
+    "skills": "我会些什么",
+    "intern": "实习经历",
+    "back": "‹ 返回",
+    "leave": "（离开）",
+    "stand": "（起身）",
+    "close": "关闭",
+    "next": "继续对话"
+  }
+}

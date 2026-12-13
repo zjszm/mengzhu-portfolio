@@ -1,0 +1,22 @@
+---
+import navigation from '../data/navigation.json';
+import projects from '../data/projects.json';
+import artworks from '../data/artworks.json';
+import objects from '../data/objects.json';
+import dialogues from '../data/dialogues.json';
+import profile from '../data/profile.json';
+const titles = Object.fromEntries([
+  ...navigation.menus.map(item => [item.id,item.title]),
+  ...projects.map(item => [item.slug,item.title]),
+  ...artworks.map(item => [item.slug,item.title]),
+  ...objects.map(item => [item.id,item.title]),
+  ...dialogues.map(item => [item.id,item.title]),
+  ...Object.entries(navigation.labels),
+  ['contact',profile.contact.title], ['column',profile.column.title],
+]);
+---
+{navigation.menus.map(menu => (
+  <template id={menu.id} data-title={menu.title}>
+    {menu.options.map(option => <button data-go={option.target}>{titles[option.target]}</button>)}
+  </template>
+))}

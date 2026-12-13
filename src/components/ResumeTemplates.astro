@@ -1,0 +1,30 @@
+---
+import resume from '../data/resume.json';
+import navigation from '../data/navigation.json';
+---
+<template id="education" data-title={navigation.labels.education}>
+  {resume.education.map(item => (
+    <article class="education-item">
+      <div class="education-marker"><span>{item.date}</span><i></i></div>
+      <div class="education-copy"><h2>{item.school}</h2><p>{item.degree}</p><small>{item.country}</small></div>
+      <figure><a href={item.image} target="_blank" rel="noopener"><img src={item.image} alt={item.alt} loading="lazy" /></a></figure>
+    </article>
+  ))}
+  <article><h2>{resume.certificate.title}</h2><figure class="certificate"><a href={resume.certificate.image} target="_blank" rel="noopener"><img src={resume.certificate.image} alt={resume.certificate.title} loading="lazy" /></a></figure></article>
+</template>
+<template id="skills" data-title={navigation.labels.skills}>
+  {resume.skills.map(skill => skill.section
+    ? <section><h2>{skill.title}</h2><p>{skill.text}</p></section>
+    : <div class="skill-line"><h2>{skill.title}</h2><p>{skill.text}</p></div>)}
+</template>
+<template id="intern" data-title={navigation.labels.intern}>
+  {resume.jobs.map(job => (
+    <article class="career-item">
+      <div class="career-marker"><span>{job.date}</span>{job.marker && <i></i>}</div>
+      <div class="career-copy">
+        <h2>{job.company}</h2><p class="career-role">{job.role}</p>
+        <ul>{job.bullets.map(bullet => <li>{bullet.heading && <strong>{bullet.heading}</strong>}<span>{bullet.text}</span></li>)}</ul>
+      </div>
+    </article>
+  ))}
+</template>
