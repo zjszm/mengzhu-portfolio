@@ -1,27 +1,45 @@
 ---
-import Layout from '../layouts/Layout.astro';
-const zEntries = [
-  { number: '01', label: '求知', title: '把问题\n研究清楚。', href: '/student-z', image: '/ip/student-z.png', tone: 'student' },
-  { number: '02', label: '践行', title: '把事情\n推进到底。', href: '/work-z', image: '/ip/work-z.png', tone: 'work' },
-  { number: '03', label: '创造', title: '让想法\n被看见。', href: '/artist-z', image: '/ip/artist-z.png', tone: 'artist' },
-  { number: '04', label: '探索', title: '向未知\n继续走。', href: '/explorer-z', image: '/ip/explorer-z.png', tone: 'explorer' },
-];
+import {projects} from '../data/projects.js';
+import {artSeries} from '../data/artSeries.js';
+import work from './work-z.astro?raw';
+import student from './student-z.astro?raw';
+import art from './artist-z.astro?raw';
+const rawJobs=(work.match(/<article class="career-item">[\s\S]*?<\/article>/g)||[]).join('')+(work.match(/<article class="folio"><small>[\s\S]*?<\/article>/)?.[0]||'');
+const jobs=rawJobs.replace(/<article class="folio"><small>(.*?)<\/small><h2>(.*?)<\/h2><h3>(.*?)<\/h3>([\s\S]*?)<\/article>/, (_,date,name,role,copy)=>'<article class="career-item"><div class="career-marker"><span>'+date+'</span></div><div class="career-copy"><h2>'+name+'</h2><p class="career-role">'+role+'</p><ul>'+copy.replace(/<p>([\s\S]*?)<\/p>/g,'<li><span>$1</span></li>')+'</ul></div></article>');
+const education=(student.match(/<article class="education-item">[\s\S]*?<\/article>/g)||[]).join('').replace(/<button[^>]*data-lightbox-src="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g,'<a href="$1" target="_blank" rel="noopener">$2</a>');
+const skills=[...(student.match(/<div class="skill-line"><h2>[\s\S]*?<\/div>/g)||[]),...(work.match(/<div class="skill-line"><h2>[\s\S]*?<\/div>/g)||[])].join('');
+const novel='一部关于爱与错过的小说。从校园到都市，两个相爱的人在各自的成长与选择中，逐渐走向不同的人生。';
+const hits=[['pc','电脑',23,33,14,18],['book','小说',10.5,37,8,13],['note','学习笔记',38,50.5,8.5,9],['city','城市摆件',42.5,36.5,10,13],['lamp','台灯',53,32,6.8,21],['map','世界地图',10,15,20,15.5],['art','艺术创作',33,15,12,13.5],['coffee','茶',80,56.8,6,6],['girl','朱萌',60.5,45,8,25],['shelf','墙上摆件',62,13.5,11,16],['sofa','沙发',76,40,20,16]];
 ---
-<Layout>
-  <header class="site-header home-header"><a class="wordmark" href="/">朱萌<span> / </span>JUDY ZHU</a><nav><a href="/student-z">求知</a><a href="/work-z">践行</a><a href="/artist-z">创造</a><a href="/explorer-z">探索</a><a href="/contact">联系</a></nav><span class="header-index">个人档案 / 001</span></header>
-  <main>
-    <section class="hero home-hero"><div class="hero-copy reveal"><h1>以好奇探索世界<br />用创造表达自我</h1><p class="hero-intro">Stay curious. Create endlessly.</p></div><div class="hero-art hero-ip-art" role="img" aria-label="求知、践行、创造与探索四个朱萌IP形象"></div></section>
-    <section class="intro-band" id="about"><p class="section-label">/ 00 — ABOUT</p><div class="intro-grid"><h2>不急着被一个<br /><span>标签</span>定义。</h2><div class="intro-text"><p>我相信，成长不是走向一个固定的答案，而是在不断尝试与创造中，逐渐认识自己。热爱观察，也热爱表达；追寻美感，也记录思考。愿始终保持敏锐与热忱，在未知的旅途中不断生长。</p></div></div></section>
-    <section class="z-entrances" id="z-entrances"><div class="section-head"><p class="section-label">/ 01 — FOUR WAYS OF BEING</p><p class="section-side">选择一个入口，进入不同的我</p></div><div class="z-grid">{zEntries.map((entry) => <a class={`z-card z-${entry.tone} reveal`} href={entry.href}><span class="z-index">Z / {entry.number}</span><img class="z-portrait" src={entry.image} alt={`${entry.label}个人IP形象`} loading="lazy" /><h2>{entry.title.split('\n').map((line) => <>{line}<br /></>)}</h2><span class="z-arrow">进入 {entry.label} ↗</span></a>)}</div></section>
-    <section class="home-contact-cta"><div class="home-contact-inner"><a class="home-contact-link" href="/contact">联系我 ↗</a></div></section>
-  </main>
-  <footer class="site-footer"><span>© 2026 MENG ZHU</span><span>BUILT WITH CURIOSITY</span><a href="/contact">联系方式 ↗</a></footer>
-  <style>
-    .home-contact-cta { align-items:flex-end; border-top:1px solid var(--line); display:flex; margin:0 5vw; min-height:clamp(260px,30vw,420px); padding:clamp(70px,10vw,140px) 0 clamp(80px,12vw,160px); }
-    .home-contact-inner { display:flex; justify-content:flex-end; width:100%; }
-    .home-contact-link { border-bottom:1px solid currentColor; font-size:15px; letter-spacing:.08em; padding-bottom:8px; white-space:nowrap; }
-    @media (max-width:800px) {
-      .home-contact-cta { margin:0 6vw; min-height:220px; padding:70px 0 100px; }
-    }
-  </style>
-</Layout>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>嗨，欢迎来到我的小空间</title><link rel="stylesheet" href="/pixel-study/room.css"/></head><body>
+<main class="room" aria-label="嗨，欢迎来到我的小空间"><img class="scene" src="/pixel-study/room.png" alt="木质书房，左侧书桌、墙上画作与地图，朱萌站在沙发旁。"/>
+<svg class="entry" aria-hidden="true" viewBox="0 0 2400 1792"><defs><clipPath id="feet"><path d="M1462 1094H1640V1150H1615V1242H1580V1253H1558V1170H1544V1243H1490V1138H1462Z"/></clipPath><clipPath id="person"><path d="M1520 808H1576V820H1600V840H1624V881H1630V962H1604V983H1618V1025H1626V1068H1638V1097H1616V1135H1481V1097H1454V1073H1468V1037H1480V994H1494V974H1470V947H1462V864H1481V837H1503V818H1520Z"/></clipPath><pattern id="floor" width="94" height="270" patternUnits="userSpaceOnUse"><svg width="94" height="270" viewBox="1650 1250 94 270"><image href="/pixel-study/room.png" width="2400" height="1792"/></svg></pattern></defs>
+<rect x="1450" y="803" width="194" height="455" fill="url(#floor)"/><g class="walk"><g class="step"><svg x="1453" y="804" width="188" height="448" viewBox="315 300 390 930" overflow="hidden"><image href="/pixel-study/entrance-back.png" width="1021" height="1541" style="image-rendering:pixelated"/></svg></g></g></svg>
+<div class="nightshade"></div>{hits.map(([id,label,x,y,w,h])=><button class="hit" data-id={id} aria-label={label} style={`left:${x}%;top:${y}%;width:${w}%;height:${h}%`}></button>)}<h1>嗨，欢迎来到我的小空间</h1></main>
+<dialog aria-labelledby="heading"><div class="panel"><button class="exit" aria-label="关闭">×</button><h2 id="heading"></h2><div id="content"></div></div></dialog>
+<template id="pc" data-title="要看看什么？"><button data-go="work">我的工作经历</button><button data-go="contact">怎么联系我</button></template>
+<template id="note" data-title="一本旧笔记"><button data-go="education">学习经历</button><button data-go="research">研究手记</button><button data-go="skills">我会些什么</button></template>
+<template id="education" data-title="学习经历"><Fragment set:html={education}/><article><h2>ESG 证书</h2><figure class="certificate"><a href="/education/esg-certificate.jpg" target="_blank" rel="noopener"><img src="/education/esg-certificate.jpg" alt="ESG 证书" loading="lazy"/></a></figure></article></template>
+<template id="skills" data-title="我会些什么"><Fragment set:html={skills}/><section><h2>可持续发展</h2><p>系统学习环境、社会责任与公司治理框架，培养从可持续发展视角分析企业价值与长期影响的能力。</p></section></template>
+<template id="work" data-title="我的工作经历"><button data-go="intern">实习经历</button><button data-go="samples">项目案例</button></template>
+<template id="intern" data-title="实习经历"><Fragment set:html={jobs}/></template>
+{['samples','research'].map(key=><template id={key} data-title={key==='samples'?'项目案例':'研究手记'}>{projects.filter(p=>key==='samples'?['affiliate-operations','dairy-supply-chain'].includes(p.slug):!['affiliate-operations','dairy-supply-chain','performance-and-visuals'].includes(p.slug)).map(p=><button data-go={p.slug}>{p.title}</button>)}</template>)}
+{projects.map(p=><template id={p.slug} data-title={p.title}><small>{p.year} · {p.role}</small><p>{p.description}</p>{(p.cases||[{title:'',sections:p.sections}]).map(c=><section>{c.title&&<h3>{c.title}</h3>}{c.sections.map(([h,t])=><section><h3>{h}</h3><p>{t}</p></section>)}</section>)}</template>)}
+<template id="art" data-title="一些创作">{artSeries.map(a=><button data-go={a.slug}>{a.slug==='society'?'社团与内容创作':a.title}</button>)}<button data-go="column">个人公众号</button></template>
+{artSeries.map(a=><template id={a.slug} data-title={a.slug==='society'?'社团与内容创作':a.title}><p>{a.description}</p><div class={['interweave','moments'].includes(a.slug)?'art-grid':'art-images'}>{a.groups?.map(g=><section><h3>{g.title}</h3><p>{g.description}</p>{g.links.map(([,label,url])=><p><a href={url} target="_blank" rel="noopener">{label} ↗</a></p>)}</section>)}{(a.images||a.visuals||[]).map(i=><figure><a href={i.src} target="_blank" rel="noopener"><img src={i.src} alt={i.alt} loading="lazy"/></a>{!['objects','moments','interweave'].includes(a.slug)&&<figcaption>{i.title||i.alt}</figcaption>}{i.description&&<p>{i.description}</p>}</figure>)}</div></template>)}
+<template id="column" data-title="个人公众号"><figure class="column-cover"><img src="/column.png" alt="稍微一等公众号封面" loading="lazy"/></figure><p>「稍微一等」是我的个人公众号，记录观察、思考与生活中的片刻。</p><a href="https://mp.weixin.qq.com/s/1Wkrc7dCkFAhcGhVG88U9w" target="_blank" rel="noopener">读「稍微一等」↗</a></template>
+<template id="contact" data-title="怎么联系我"><p>思考因交流而生长。如果你有想法、问题或新的发现，欢迎与我建立联系，也期待遇见志同道合的伙伴。</p><a href="mailto:zm_judy86@163.com">zm_judy86@163.com</a></template>
+<template id="book" data-title="《也许终须别》"><small>原创小说 · 连载中</small><p>{novel}</p></template><template id="city" data-title="城市生存指南"><small>小程序 · 个人 AI 探索产品</small><p>一个关于如何在陌生城市开始新生活的小项目。</p></template><template id="coffee" data-title="茶"><p>喜欢喝茶。</p></template>
+<template id="girl" data-title="朱萌"><div class="portrait"></div><p class="speech"></p><button class="next" aria-label="继续对话">▼</button></template>
+<template id="map" data-title="我的足迹"><img class="atlas" src="/pixel-study/world-map.svg" alt="像素世界地图：加拿大、美国、澳大利亚、新西兰、韩国标红点，中国标五角星"/><p>更多途中的记录还在搭建中</p></template>
+<template id="shelf" data-title="一些生活碎片"><button data-go="reading">最近在读</button><button data-go="listening">最近在听</button><button data-go="playing">最近在玩</button></template>
+<template id="reading" data-title="最近在读"><p>看的书很杂，最近在读加缪的书。</p></template>
+<template id="listening" data-title="最近在听"><p>喜欢一些老歌，最近的单曲循环：《迷途羔羊》by张震岳</p></template>
+<template id="playing" data-title="最近在玩"><p>最近沉迷燕云十六声，剧情设计太棒了！强推！</p></template>
+<template id="sofa" data-title="坐会儿吧，聊点什么？"><button data-go="chat-busy">最近在忙什么？</button><button data-go="chat-hobbies">平时有什么爱好？</button><button data-go="chat-thoughts">最近在想些什么？</button><button data-go="chat-future">以后想做什么？</button><button data-go="chat-room">这个房间还会变吗？</button></template>
+<template id="chat-busy" data-title="最近在忙什么？" data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">最近在研究怎么用 AI 把自己的一些想法做出来。这个网站就是其中一个，还有一些正在慢慢完善的小项目。感觉每天都有新东西可以学，时间有点不够用。当然啦，也还在找工作，如果有不错的机会，也欢迎找我聊聊。</p></template>
+<template id="chat-hobbies" data-title="平时有什么爱好？" data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">那还蛮广的，画画、看书、徒步、旅行……最近喜欢写点儿东西。经常是对一件事产生兴趣，就忍不住想自己试一试。</p></template>
+<template id="chat-thoughts" data-title="最近在想些什么？" data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">最近在思考自己到底喜欢什么、擅长什么，以及什么样的生活才是自己真正想要的。以前可能更在意一件事有没有好的结果，现在也开始在意自己到底享不享受做这件事的过程。</p></template>
+<template id="chat-future" data-title="以后想做什么？" data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">具体做什么还没完全想好，也不太想过早地给自己设限。希望以后能有更多选择的自由，有自己擅长的事情，也有时间和能力去做自己喜欢的事情。有打算攒攒钱去申请个新西兰的whv？或者根据自己兴趣再读个二硕。</p></template>
+<template id="chat-room" data-title="这个房间还会变吗？" data-talk="true"><div class="portrait" aria-hidden="true"></div><p class="speech">当然，说不定下次来就多了些奇怪的东西，欢迎再来做客。</p></template>
+<script is:inline src="/pixel-study/room.js"></script></body></html>

@@ -16,12 +16,11 @@ export const artSeries = [
     index: '02',
     title: '《瞬间》',
     entryType: 'image',
-    cover: '/art/winter-observation-01.jpg',
+    cover: '/art/moments-6476.jpg',
     description: '停留、起飞、掠过，时间被羽翼轻轻切开。镜头所能留下的，只是自由经过时的一点余温。',
     images: [
-      { src: '/art/winter-observation-01.jpg', alt: '《瞬间》系列：栏杆上的鸟' },
-      { src: '/art/winter-observation-02.jpg', alt: '《瞬间》系列：枝条与建筑之间的鸟' },
-      { src: '/art/winter-observation-03.jpg', alt: '《瞬间》系列：飞鸟与路灯' },
+      { src: '/art/moments-6476.jpg', alt: '《瞬间》系列：停留在栏杆上的鸟' },
+      { src: '/art/moments-6477.jpg', alt: '《瞬间》系列：掠过枝条的鸟' },
     ],
   },
   {
