@@ -106,6 +106,38 @@ try {
       path: `test-results/room-${viewport.width}.png`,
     });
     const currentDialogs = baseline ? await dialogShots(page) : [];
+    if (!baseline) {
+      const actor = page.locator('[data-id=girl]');
+      const start = await actor.boundingBox();
+      await page.keyboard.down("w");
+      await page.waitForSelector('[data-id=lamp].near',{timeout:2500});
+      await page.keyboard.up("w");
+      assert.ok((await actor.boundingBox()).y < start.y);
+      await page.keyboard.press("f");
+      assert.equal(await page.locator(".room.night").count(),1);
+      await page.keyboard.press("f");
+      await page.keyboard.down("s");
+      await page.waitForTimeout(920);
+      await page.keyboard.up("s");
+      await page.keyboard.down("a");
+      await page.waitForTimeout(2000);
+      await page.keyboard.up("a");
+      assert.ok((await actor.boundingBox()).x < start.x);
+      await page.keyboard.down("d");
+      await page.waitForTimeout(300);
+      await page.keyboard.up("d");
+      await page.keyboard.down("w");
+      await page.waitForTimeout(850);
+      await page.keyboard.up("w");
+      await page.keyboard.press("f");
+      assert.ok(await page.locator("dialog").isVisible());
+      const paused=await actor.boundingBox();
+      await page.keyboard.press("d");
+      assert.deepEqual(await actor.boundingBox(),paused);
+      await page.keyboard.press("Escape");
+      await page.reload();
+      await page.waitForTimeout(2800);
+    }
     const templates = await page
       .locator("template")
       .evaluateAll((ts) =>

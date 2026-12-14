@@ -78,6 +78,13 @@ button {
 .night .nightshade {
   opacity: 1;
 }
+.front-view,.playing .back-view {display:none}
+.entry.playing,.playing .front-view {display:block;visibility:visible;animation:none;image-rendering:pixelated}
+.playing .walk,.playing .step {animation:none}
+@media (prefers-reduced-motion:no-preference) {
+  .playing .moving .step {animation:step .15s steps(2) infinite alternate}
+}
+.hit.near {outline:2px dashed #ffdd9e;outline-offset:2px}
 .hit {
   position: absolute;
   background: none;

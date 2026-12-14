@@ -102,3 +102,5 @@ dialog.addEventListener("keydown", (e) => {
 });
 dialog.addEventListener("close", () => source?.focus({ preventScroll: true }));
 window.addEventListener("resize", positionItem);
+import { enableWalking } from "./walking.js";
+enableWalking(room, dialog);
